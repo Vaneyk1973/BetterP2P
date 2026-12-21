@@ -12,11 +12,6 @@ import net.minecraft.client.gui.GuiButton
 import net.minecraft.client.resources.I18n
 import net.minecraft.util.IIcon
 
-private val frequencyHexFormat = HexFormat {
-    upperCase = true
-    number.removeLeadingZeros = true
-}
-
 @SideOnly(Side.CLIENT)
 class InfoWrapper(info: P2PInfo) {
     var frequency: Long = info.frequency
@@ -50,7 +45,7 @@ class InfoWrapper(info: P2PInfo) {
             append(I18n.format("item.advanced_memory_card.selected"))
             append(" ")
             if (frequency != 0L) {
-                append(frequency.toHexString(frequencyHexFormat).format4())
+                appendFrequency(frequency)
             } else {
                 append(I18n.format("gui.advanced_memory_card.desc.not_set"))
             }
@@ -110,13 +105,10 @@ class InfoWrapper(info: P2PInfo) {
     }
 }
 
-fun String.format4(): String {
-    val format = StringBuilder()
-    for (index in this.indices) {
-        if (index % 4 == 0 && index != 0) {
-            format.append(" ")
-        }
-        format.append(this[index])
+private fun StringBuilder.appendFrequency(value: Long) {
+    val hex = value.toHexString(HexFormat.UpperCase)
+    for (i in hex.indices step 4) {
+        if (i > 0) append(' ')
+        append(hex, i, i + 4)
     }
-    return format.toString()
 }
