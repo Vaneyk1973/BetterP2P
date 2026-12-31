@@ -1,5 +1,6 @@
 //version: 1707058017
 
 plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
     id 'com.gtnewhorizons.gtnhconvention'
 }
