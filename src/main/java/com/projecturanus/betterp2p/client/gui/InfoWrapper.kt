@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalStdlibApi::class)
-
 package com.projecturanus.betterp2p.client.gui
 
 import com.projecturanus.betterp2p.BetterP2P
